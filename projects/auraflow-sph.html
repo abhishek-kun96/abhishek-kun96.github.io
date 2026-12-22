@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>AuraFlow GPU SPH solver — Abhishek Kuntal</title>
   <link rel="canonical" href="https://abhishek-kun96.github.io/projects/auraflow-sph.html" />
-  <meta name="description" content="AuraFlow (v1.2.3): a weakly compressible SPH solver on NVIDIA Warp. Validated against Lobovsky 2014, SPHERIC Test 2, NACA 0012 and Re 100 cylinder flow, 24.1 M particle-steps/s on a laptop GPU, differentiable, with surrogates and reinforcement learning." />
+  <meta name="description" content="AuraFlow (v1.2.3): a weakly compressible SPH solver on NVIDIA Warp. Validated against Lobovsky 2014, SPHERIC Test 2, NACA 0012 and Re 100 cylinder flow, 24.1 M particle-steps/s on a laptop GPU (measured on v0.6), differentiable, with surrogates and reinforcement learning." />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="AuraFlow — GPU SPH solver for violent free-surface flow" />
   <meta property="og:url" content="https://abhishek-kun96.github.io/projects/auraflow-sph.html" />
@@ -30,7 +30,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "AuraFlow: a GPU SPH solver for violent free-surface flow — Abhishek Kuntal",
-    "description": "AuraFlow (v1.2.3): a weakly compressible SPH solver on NVIDIA Warp. Validated against Lobovsky 2014, SPHERIC Test 2, NACA 0012 and Re 100 cylinder flow, 24.1 M particle-steps/s on a laptop GPU, differentiable, with surrogates and reinforcement learning.",
+    "description": "AuraFlow (v1.2.3): a weakly compressible SPH solver on NVIDIA Warp. Validated against Lobovsky 2014, SPHERIC Test 2, NACA 0012 and Re 100 cylinder flow, 24.1 M particle-steps/s on a laptop GPU (measured on v0.6), differentiable, with surrogates and reinforcement learning.",
     "author": {
       "@type": "Person",
       "name": "Abhishek Kuntal",
@@ -185,7 +185,7 @@
 <g><title>AuraFlow v0.6: 24.1 M particle-steps/s</title><text class="chart-label" x="188" y="99.0" text-anchor="end" dominant-baseline="middle">AuraFlow v0.6</text><rect class="chart-bar chart-bar--hi" x="200" y="87" width="370.0" height="24" rx="4" /><text class="chart-value" x="578.0" y="99.0" dominant-baseline="middle">24.1 M</text></g>
 </svg>
 <!-- /chart -->
-          <figcaption>Million particle-steps per second. v0.4 was 3.3× slower than DualSPHysics; after a measured speed programme (own cell lists, separate fluid and wall passes, CUDA graphs) v0.6 overtook it.</figcaption>
+          <figcaption>Million particle-steps per second. v0.4 was 1.9× slower than DualSPHysics; after a measured speed programme (own cell lists, separate fluid and wall passes, CUDA graphs) v0.6 overtook it.</figcaption>
         </figure>
         <p>
           The speed work was driven by measurement, not guesses: memory reordering bought 7 %, splitting the fluid and
@@ -298,7 +298,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 Abhishek Kuntal, Munich. Last updated November 2026.</p>
+      <p>© 2026 Abhishek Kuntal, Munich. Last updated December 2026.</p>
       <p class="footer-links">
         <a href="mailto:kuntal.abhishek@gmail.com">kuntal.abhishek@gmail.com</a>
         <a href="https://www.linkedin.com/in/abhishek-kuntal996/" target="_blank" rel="noopener">LinkedIn</a>

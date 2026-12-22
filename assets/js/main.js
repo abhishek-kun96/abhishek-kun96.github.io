@@ -122,10 +122,8 @@
       var categories = (card.getAttribute('data-category') || '').split(/\s+/);
       var matchCat = cat === 'all' || categories.indexOf(cat) !== -1;
 
-      var title = (card.querySelector('.project-title') || {}).textContent || '';
-      var summary = (card.querySelector('.project-summary') || {}).textContent || '';
-      var tools = Array.from(card.querySelectorAll('.tool')).map(function (t) { return t.textContent; }).join(' ');
-      var matchQuery = !query || title.toLowerCase().indexOf(query) !== -1 || summary.toLowerCase().indexOf(query) !== -1 || tools.toLowerCase().indexOf(query) !== -1;
+      // Whole card: tag line (employer), title, summary and tools
+      var matchQuery = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
 
       card.classList.toggle('is-hidden', !(matchCat && matchQuery));
     });

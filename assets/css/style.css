@@ -199,6 +199,7 @@ code, pre {
   margin: 0;
   padding: 0;
 }
+.nav-links li { margin: 0; }
 .nav-links a {
   color: var(--text-muted);
   font-size: 0.95rem;
@@ -455,9 +456,11 @@ code, pre {
   background: var(--bg-muted);
 }
 
-/* Home page: the lead project gets a wide row, image left */
+/* Home page: lead project in a wide row (image left), then three cards, then two */
 @media (min-width: 860px) {
-  .project-grid--featured { grid-template-columns: repeat(3, 1fr); gap: 2.5rem 1.5rem; }
+  .project-grid--featured { grid-template-columns: repeat(6, 1fr); gap: 2.5rem 1.5rem; }
+  .project-grid--featured .project-card { grid-column: span 2; }
+  .project-grid--featured .project-card:nth-child(n+5) { grid-column: span 3; }
   .project-grid--featured .project-title { font-size: 1.12rem; }
   .project-grid--featured .project-card:first-child {
     grid-column: 1 / -1;
@@ -952,6 +955,18 @@ code, pre {
 
 /* --- Print styles ------------------------------------------------------ */
 @media print {
+  /* Always print the light palette, whatever theme is on screen */
+  :root, [data-theme] {
+    --bg: #fff; --bg-elevated: #fff; --bg-muted: #f0f1f2;
+    --text: #000; --text-muted: #333; --text-faint: #555;
+    --border: #ccc; --border-strong: #999;
+    --accent: #4b2a9e; --accent-strong: #36197a; --accent-soft: #f3f1f9;
+    --ink: #fff; --ink-text: #000; --ink-muted: #333; --ember: #000;
+  }
+  .hero { min-height: 0 !important; }
+  .hero-media, .hero-caption { display: none !important; }
+  .project-grid--featured .project-card:first-child { display: flex !important; }
+
   .site-header,
   .scroll-progress-bar,
   .back-to-top,
@@ -1142,7 +1157,7 @@ code, pre {
 
 /* --- Large desktop ------------------------------------------------------ */
 @media (min-width: 1200px) {
-  .container { max-width: 1140px; }
+  .container, .nav { max-width: 1140px; }
 }
 
 /* --- Stats as a definition list: value reads first ----------------------- */
