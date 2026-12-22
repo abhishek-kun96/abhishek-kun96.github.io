@@ -45,6 +45,21 @@
       v.pause();
     });
   }
+  // Case-study clips play only while on screen, so off-screen ones do not download
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var clipObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting) {
+          if (!v.userPaused) v.play().catch(function () {});
+        } else {
+          v.userPaused = v.paused && v.played.length > 0;
+          v.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('video[data-autoplay]').forEach(function (v) { clipObserver.observe(v); });
+  }
   var heroVideo = document.querySelector('[data-hero-video]');
   var heroPause = document.querySelector('[data-hero-pause]');
   if (heroVideo && heroPause) {

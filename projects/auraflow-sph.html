@@ -19,9 +19,7 @@
   <meta property="og:url" content="https://abhishek-kun96.github.io/projects/auraflow-sph.html" />
   <meta property="og:image" content="https://abhishek-kun96.github.io/assets/images/sph-spheric-dambreak.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
   <link rel="stylesheet" href="../assets/css/style.css" />
 
@@ -93,7 +91,7 @@
       </aside>
 
       <figure class="video-hero">
-        <video controls muted loop playsinline preload="metadata" poster="../assets/images/sph-spheric-dambreak.jpg">
+        <video controls muted loop playsinline preload="metadata" poster="../assets/images/sph-spheric-dambreak.jpg" aria-label="SPH dam break, SPHERIC Test 2">
           <source src="../assets/videos/sph-spheric-dambreak.mp4" type="video/mp4" />
         </video>
         <figcaption>SPHERIC Test 2: a water column collapses onto a box in a closed tank. 3D run at dx 0.02 m, surface reconstructed from the particles and rendered in Blender Cycles.</figcaption>
@@ -179,11 +177,11 @@
         <p>Same 3D case (SPHERIC Test 2 at dx 0.01 m), same RTX 3070 Laptop GPU. The schemes differ, so this compares throughput, not identical work.</p>
         <figure class="chart-figure">
 <!-- chart:speed -->
-<svg class="chart" viewBox="0 0 640 122" role="img" aria-label="Particle-steps per second, SPHERIC Test 2 at dx 0.01 m, RTX 3070 Laptop">
-<g><title>DualSPHysics v5.4: 20.4 M particle-steps/s</title><text class="chart-label" x="188" y="23.0" text-anchor="end" dominant-baseline="middle">DualSPHysics v5.4</text><rect class="chart-bar" x="200" y="11" width="313.2" height="24" rx="4" /><text class="chart-value" x="521.2" y="23.0" dominant-baseline="middle">20.4 M</text></g>
-<g><title>AuraFlow v0.4: 10.7 M particle-steps/s</title><text class="chart-label" x="188" y="61.0" text-anchor="end" dominant-baseline="middle">AuraFlow v0.4</text><rect class="chart-bar" x="200" y="49" width="164.3" height="24" rx="4" /><text class="chart-value" x="372.3" y="61.0" dominant-baseline="middle">10.7 M</text></g>
-<g><title>AuraFlow v0.6: 24.1 M particle-steps/s</title><text class="chart-label" x="188" y="99.0" text-anchor="end" dominant-baseline="middle">AuraFlow v0.6</text><rect class="chart-bar chart-bar--hi" x="200" y="87" width="370.0" height="24" rx="4" /><text class="chart-value" x="578.0" y="99.0" dominant-baseline="middle">24.1 M</text></g>
-</svg>
+<ul class="bars" aria-label="Particle-steps per second, SPHERIC Test 2 at dx 0.01 m, RTX 3070 Laptop">
+  <li><span class="bar-name">DualSPHysics v5.4</span> <span class="bar-track"><span class="bar" style="width: 84.6%"></span><span class="bar-value">20.4 M</span></span></li>
+  <li><span class="bar-name">AuraFlow v0.4</span> <span class="bar-track"><span class="bar" style="width: 44.4%"></span><span class="bar-value">10.7 M</span></span></li>
+  <li><span class="bar-name">AuraFlow v0.6</span> <span class="bar-track"><span class="bar bar--hi" style="width: 100.0%"></span><span class="bar-value">24.1 M</span></span></li>
+</ul>
 <!-- /chart -->
           <figcaption>Million particle-steps per second. v0.4 was 1.9× slower than DualSPHysics; after a measured speed programme (own cell lists, separate fluid and wall passes, CUDA graphs) v0.6 overtook it.</figcaption>
         </figure>
@@ -210,11 +208,11 @@
         </p>
         <figure class="chart-figure">
 <!-- chart:rl -->
-<svg class="chart" viewBox="0 0 640 122" role="img" aria-label="Sloshing energy left at the end of an episode, fraction of the start (lower is better)">
-<g><title>No control: 0.572 of initial energy</title><text class="chart-label" x="188" y="23.0" text-anchor="end" dominant-baseline="middle">No control</text><rect class="chart-bar" x="200" y="11" width="370.0" height="24" rx="4" /><text class="chart-value" x="578.0" y="23.0" dominant-baseline="middle">0.572</text></g>
-<g><title>Tuned linear controller: 0.186 of initial energy</title><text class="chart-label" x="188" y="61.0" text-anchor="end" dominant-baseline="middle">Tuned linear controller</text><rect class="chart-bar" x="200" y="49" width="120.3" height="24" rx="4" /><text class="chart-value" x="328.3" y="61.0" dominant-baseline="middle">0.186</text></g>
-<g><title>SAC agent (5 seeds): 0.151 of initial energy</title><text class="chart-label" x="188" y="99.0" text-anchor="end" dominant-baseline="middle">SAC agent (5 seeds)</text><rect class="chart-bar chart-bar--hi" x="200" y="87" width="97.7" height="24" rx="4" /><text class="chart-value" x="305.7" y="99.0" dominant-baseline="middle">0.151</text></g>
-</svg>
+<ul class="bars" aria-label="Sloshing energy left at the end of an episode, fraction of the start (lower is better)">
+  <li><span class="bar-name">No control</span> <span class="bar-track"><span class="bar" style="width: 100.0%"></span><span class="bar-value">0.572</span></span></li>
+  <li><span class="bar-name">Tuned linear controller</span> <span class="bar-track"><span class="bar" style="width: 32.5%"></span><span class="bar-value">0.186</span></span></li>
+  <li><span class="bar-name">SAC agent (5 seeds)</span> <span class="bar-track"><span class="bar bar--hi" style="width: 26.4%"></span><span class="bar-value">0.151</span></span></li>
+</ul>
 <!-- /chart -->
           <figcaption>Sloshing suppression on held-out episodes: energy left relative to the start, lower is better. SAC is the mean of five seeds (±0.003).</figcaption>
         </figure>
@@ -225,7 +223,7 @@
           array all missed their targets. I report those alongside the successes.
         </p>
         <figure class="video-hero">
-          <video controls muted loop playsinline preload="metadata" poster="../assets/images/sph-sphere-wake-poster.jpg">
+          <video controls muted loop playsinline preload="metadata" poster="../assets/images/sph-sphere-wake-poster.jpg" aria-label="Vortex structures in the wake behind a sphere">
             <source src="../assets/videos/sph-sphere-wake.mp4" type="video/mp4" />
           </video>
           <figcaption>Wake behind a sphere in the stream tunnel: Q-criterion surfaces coloured by streamwise vorticity, 1.41 million particles. A visual, not a quantitative result: at the resolution an 8 GB GPU allows, numerical dissipation dominates above Re 100.</figcaption>
