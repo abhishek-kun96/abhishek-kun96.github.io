@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://abhishek-kun96.github.io/projects/wind-farm-wake.html" />
   <meta property="og:image" content="https://abhishek-kun96.github.io/assets/images/windfarm-layout.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="description" content="FLORIS wake modelling + LandBOSSE balance-of-system cost optimisation for an onshore wind farm layout — TUM design course." />
+  <meta name="description" content="Two onshore wind farms in Denmark and Bavaria, from land constraints to cost of energy, with QGIS, FLORIS and LandBOSSE. TUM Design of Wind Farms, 2025." />
   <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
   <link rel="stylesheet" href="../assets/css/style.css" />
@@ -28,7 +28,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Wind-Farm Wake & Layout Optimisation — Abhishek Kuntal",
-    "description": "FLORIS wake modelling + LandBOSSE balance-of-system cost optimisation for an onshore wind farm layout — TUM design course.",
+    "description": "Two onshore wind farms in Denmark and Bavaria, from land constraints to cost of energy, with QGIS, FLORIS and LandBOSSE. TUM Design of Wind Farms, 2025.",
     "author": {
       "@type": "Person",
       "name": "Abhishek Kuntal",
@@ -67,126 +67,161 @@
   <main id="main">
     <header class="page-header">
       <div class="container reading">
-        <p class="eyebrow">Case study · Wake modelling &amp; BOS · TUM</p>
-        <h1>Wind-farm wake &amp; layout optimisation</h1>
-        <p>FLORIS wake-model-driven layout with LandBOSSE balance-of-system costing — AEP, LCOE, and logistics evaluated together rather than as decoupled stages.</p>
+        <p class="eyebrow">Case study · Wind energy · TUM · 2025</p>
+        <h1>Wind-farm layout &amp; wake optimisation at two sites</h1>
+        <p>Two onshore wind farms, one in Denmark and one in Bavaria, designed from land constraints to cost of energy. Farm size was chosen by profitability, not by energy yield alone.</p>
       </div>
     </header>
 
     <section class="container case reading">
       <dl class="case-meta">
-        <div><dt>Context</dt><dd>Academic — Technische Universität München, Design of Wind Farms</dd></div>
-        <div><dt>Role</dt><dd>Course project · layout &amp; BOS lead</dd></div>
-        <div><dt>Stack</dt><dd>NREL FLORIS, NREL LandBOSSE, Python (NumPy / Pandas / Matplotlib)</dd></div>
+        <div><dt>Context</dt><dd>Academic — TUM Chair of Wind Energy, Design of Wind Farms</dd></div>
+        <div><dt>Role</dt><dd>Two-person project, joint report and presentation</dd></div>
+        <div><dt>Duration</dt><dd>Summer semester 2025</dd></div>
+        <div><dt>Stack</dt><dd>QGIS, FLORIS, LandBOSSE, Python (SciPy)</dd></div>
       </dl>
 
       <div class="case-section">
         <h2>Problem</h2>
-        <p>
-          A candidate wind-farm site had to be evaluated end-to-end: turbine selection, micro-siting within a bounded
-          lease area, wake-loss-aware power estimation, and balance-of-system (BOS) cost — which for real farms is
-          half the capital stack, not an afterthought. The challenge was that the optimisation trades were
-          non-obvious: a layout with lower wake loss might require longer inter-array cabling or more expensive
-          foundations, and nothing in the problem statement told you the winner a priori.
-        </p>
+        <p>For each site: where may turbines stand, how many are worth building, and how should they be arranged? The target size was 45–60 MW. More turbines produce more energy but cost more and disturb each other's wind, so the decision was made on the profitability index (PI), the value returned per dollar invested.</p>
       </div>
 
       <div class="case-section">
         <h2>Approach</h2>
         <ul>
-          <li><strong>Site definition</strong> — defined the project boundary as a quadrilateral polygon with four corner coordinates (WGS84) covering ~6.5 km² of agricultural land in southern Jutland, Denmark.</li>
-          <li><strong>Constraint screening</strong> — applied legal buffers (740m residential setback, 30m road buffer, 100m power line buffer, 300m forest buffer), ecological buffers (30-100m from wetlands/meadows/streams, 50m voluntary wildlife buffer), and logistical buffers (60m from field boundaries for crane access).</li>
-          <li><strong>Buildable area</strong> — intersected the site boundary with all constraint buffers to identify the final usable area for turbine placement. Less than one-fifth of the total site remained after all exclusions.</li>
-          <li><strong>Resource assessment</strong> — built a site wind rose from reanalysis data; fit Weibull distributions per sector. Dominant wind directions: North (0°) and West (270°), ~29% of total occurrences, with scale parameters 9-11.7 m/s.</li>
-          <li><strong>Turbine selection</strong> — selected IEA 3.4 MW reference turbine (130m rotor, 120m hub height) based on specific power (256 W/m²), logistics (65m blades transportable on Danish roads), and cost efficiency (16-25% cheaper per MW than larger options).</li>
-          <li><strong>Wake modelling in FLORIS</strong> — NREL's FLORIS framework with Gaussian wake model. Swept turbine counts (14-18 turbines) for 45-60 MW target capacity.</li>
-          <li><strong>Layout optimisation</strong> — FLORIS's layout-optimisation routines within the lease boundary with minimum-spacing constraints (5D prevailing, 3D cross-wind). Compared structured grid, staggered, and FLORIS-optimised free layouts.</li>
-          <li><strong>BOS costing in LandBOSSE</strong> — NREL's LandBOSSE model for civil works, erection, collection-system cabling, and grid interconnection. Each candidate layout costed against the same turbine and site conditions.</li>
-          <li><strong>LCOE close</strong> — AEP (from FLORIS with wake losses and availability) divided through lifetime cost (LandBOSSE + assumed O&amp;M and turbine CapEx) to give a defensible LCOE ranking.</li>
+          <li><strong>Land</strong> — QGIS maps of homes, roads, power lines, water and protected nature, each with its buffer distance.</li>
+          <li><strong>Turbine</strong> — IEA 3.4 MW reference turbine (130 m rotor, 120 m hub height) at both sites. In Denmark it was about 16–25% cheaper per MW than larger rotors; in Bavaria its 3 m/s cut-in speed suits the weaker wind.</li>
+          <li><strong>Wakes and energy</strong> — FLORIS for wake losses and annual energy production (AEP).</li>
+          <li><strong>Cost</strong> — LandBOSSE for balance-of-plant cost, then cost of energy (LCOE), PI and internal rate of return (IRR).</li>
+          <li><strong>Optimisation</strong> — SciPy moved the turbines within the permitted area, step by step, for each farm size.</li>
+          <li><strong>Wake steering</strong> — FLORIS yaw optimisation on the final layout.</li>
+        </ul>
+      </div>
+
+      <div class="case-section">
+        <h2>Site 1: southern Jutland, Denmark</h2>
+        <p>Flat farmland near Kastrup, 6.53 km². Buffers of 740 m from homes, 30 m from local roads, 100 m from power lines, 30–100 m from water and meadows and 50 m from tree lines left 1.70 km². Keeping turbines close to field edges left 1.22 km², or 19% of the site.</p>
+        <div class="data-table-wrap" role="region" aria-label="Site 1 results by number of turbines" tabindex="0">
+          <table class="data-table">
+            <thead><tr><th scope="col">Turbines</th><th scope="col">AEP before (GWh)</th><th scope="col">AEP after (GWh)</th><th scope="col">Farm efficiency</th><th scope="col">Capacity factor</th><th scope="col">PI</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">14</th><td>216.5</td><td>217.1</td><td>95.98%</td><td>52.52%</td><td>1.456</td></tr>
+              <tr><th scope="row">15</th><td>231.6</td><td>232.0</td><td>95.72%</td><td>52.38%</td><td>1.462</td></tr>
+              <tr><th scope="row">16</th><td>244.9</td><td>246.1</td><td>95.19%</td><td>52.10%</td><td>1.465</td></tr>
+              <tr><th scope="row">17</th><td>259.4</td><td>260.8</td><td>94.95%</td><td>51.96%</td><td>1.469</td></tr>
+              <tr><th scope="row">18</th><td>274.4</td><td>276.0</td><td>94.90%</td><td>51.94%</td><td>1.475</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Choice: 18 turbines</strong> — highest PI, although it has the lowest farm efficiency. Fitting them in meant reducing the minimum spacing from 3 to 2.5 rotor diameters.</li>
+          <li><strong>Layout optimisation</strong> — +0.6% AEP. The usable area leaves little room to move.</li>
+          <li><strong>Wake steering</strong> — about +0.2% AEP more, giving an LCOE of $0.0483/kWh and a PI of 1.478.</li>
+          <li><strong>Caveat</strong> — 18 turbines come to 60.7 MW, just over the 60 MW target. With a strict limit, 17 turbines is the answer.</li>
         </ul>
       </div>
 
       <div class="case-figures">
         <figure>
-          <img src="../assets/images/windfarm-site-boundary.jpg" alt="Site 1 boundary polygon — 6.5 km² agricultural land in southern Jutland, Denmark" width="1698" height="1237" loading="lazy" decoding="async" />
-          <figcaption>Site definition — quadrilateral boundary polygon (Pt1-Pt4) covering ~6.5 km² near Kastrup, Denmark. Coordinates: Pt1 (55°15'48.06"N, 9°0'48.68"E) to Pt4 (55°14'39.19"N, 9°0'41.31"E).</figcaption>
+          <img src="../assets/images/windfarm-buildable.jpg" alt="Map of the Danish site showing buildable land, field-edge strips and the final usable area" width="649" height="398" loading="eager" fetchpriority="high" decoding="async" />
+          <figcaption>Site 1 land screening. Light green: allowed after all buffers. Blue: strips along field edges. Dark green: usable area, where both overlap.</figcaption>
         </figure>
         <figure>
-          <img src="../assets/images/windfarm-constraints.jpg" alt="Legal, ecological, and logistical constraints for wind farm siting" width="1738" height="1234" loading="lazy" decoding="async" />
-          <figcaption>Siting constraints — legal (740m residential, 30m road, 100m power line, 300m forest), ecological (30-100m wetlands/meadows, 50m wildlife), logistical (60m field boundaries for crane access).</figcaption>
+          <img src="../assets/images/windfarm-windrose.jpg" alt="Wind rose for the Danish site with north and west as the main directions" width="1800" height="1637" loading="lazy" decoding="async" />
+          <figcaption>Site 1 wind rose. North and west together make up about 29% of the time.</figcaption>
         </figure>
         <figure>
-          <img src="../assets/images/windfarm-buildable.jpg" alt="Buildable area after constraint screening — final usable area in dark green" width="649" height="398" loading="lazy" decoding="async" />
-          <figcaption>Buildable area — constraint screening reduces the site to less than one-fifth of total area. Light mint: initial buildable. Light blue: buffered field boundaries. Dark green: final usable area.</figcaption>
+          <img src="../assets/images/windfarm-layout.jpg" alt="Satellite map of the Danish site with initial and optimised turbine positions and the substation" width="1521" height="918" loading="lazy" decoding="async" />
+          <figcaption>Site 1, 18 turbines: initial (red) and optimised (blue) positions, and substation (green).</figcaption>
         </figure>
         <figure>
-          <img src="../assets/images/windfarm-windrose.jpg" alt="Wind rose for Site 1 Denmark showing prevailing wind directions" width="1800" height="1637" loading="lazy" decoding="async" />
-          <figcaption>Wind resource — Site 1 wind rose showing dominant North (0°) and West (270°) directions. Weibull scale parameters 9-11.7 m/s confirm excellent wind resource potential.</figcaption>
+          <img src="../assets/images/wake-comparison.jpg" alt="Wake maps of the initial and optimised Danish layouts for north wind" width="1800" height="738" loading="lazy" decoding="async" />
+          <figcaption>Site 1 wakes in north wind (0°): initial layout (left) and optimised layout (right).</figcaption>
         </figure>
         <figure>
-          <img src="../assets/images/windfarm-layout.jpg" alt="Initial vs optimized turbine layout — red circles initial, blue X optimized, green square substation" width="1521" height="918" loading="lazy" decoding="async" />
-          <figcaption>Layout optimization — red circles: initial layout. Blue X: FLORIS-optimized layout. Green square: substation. Optimized layout reduces wake losses through staggered positioning.</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/images/wake-comparison.jpg" alt="Wake flow comparison — initial aligned layout vs optimized staggered layout at hub height" width="1800" height="738" loading="lazy" decoding="async" />
-          <figcaption>Wake comparison — initial aligned layout (left) shows significant wake overlap in downstream columns. Optimized staggered layout (right) positions downstream turbines in wake gaps, reducing speed deficit.</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/images/wake-optimized.jpg" alt="Wake flow comparison for 18-turbine layout — initial clustered vs optimized spaced arrangement" width="1800" height="746" loading="lazy" decoding="async" />
-          <figcaption>18-turbine wake comparison — initial clustered layout (left) with heavy wake overlap (black ellipses). Optimized layout (right) increases spacing, allowing wake recovery before downstream turbines.</figcaption>
+          <img src="../assets/images/wake-optimized.jpg" alt="Wake maps of the initial and optimised Danish layouts for west wind" width="1800" height="746" loading="lazy" decoding="async" />
+          <figcaption>Site 1 wakes in west wind (270°): initial layout (left) and optimised layout (right).</figcaption>
         </figure>
       </div>
 
       <div class="case-section">
-        <h2>Tools &amp; setup</h2>
+        <h2>Site 2: Markt Erlbach, Bavaria</h2>
+        <p>A forested ridge west of Markt Erlbach. We drew a boundary of about 5 km² that already avoids homes (1,000 m), protected nature and water-protection zones, so nearly all of it is usable. The nearest suitable substation is 18 km away. The mean wind speed in our data is 5.96 m/s.</p>
+        <div class="data-table-wrap" role="region" aria-label="Site 2 results by number of turbines" tabindex="0">
+          <table class="data-table">
+            <thead><tr><th scope="col">Turbines</th><th scope="col">AEP before (GWh)</th><th scope="col">AEP after (GWh)</th><th scope="col">LCOE ($/kWh)</th><th scope="col">PI</th><th scope="col">IRR</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">14</th><td>120.1</td><td>124.5</td><td>0.0579</td><td>1.234</td><td>7.0%</td></tr>
+              <tr><th scope="row">16</th><td>134.9</td><td>141.0</td><td>0.0539</td><td>1.252</td><td>7.4%</td></tr>
+              <tr><th scope="row">17</th><td>144.9</td><td>149.7</td><td>0.0522</td><td>1.262</td><td>7.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
         <ul>
-          <li><strong>FLORIS (NREL)</strong> — engineering wake models, layout and yaw optimisation; the industry reference for wake-loss-aware plant design.</li>
-          <li><strong>LandBOSSE (NREL)</strong> — balance-of-system cost model spanning civil, erection, collection, management, and grid interconnection.</li>
-          <li><strong>Python</strong> — driver scripts stitching resource → FLORIS → LandBOSSE → LCOE in one pipeline, with pandas DataFrames passing results between stages.</li>
-          <li><strong>Matplotlib</strong> — wake-field plots, AEP-by-sector charts, and the final cost-vs-AEP scatter used for layout selection.</li>
+          <li><strong>Choice: 17 turbines (57.3 MW)</strong> — highest PI and IRR, for an investment of about $96 million. An 18th would exceed 60 MW.</li>
+          <li><strong>Layout optimisation</strong> — +3.3% AEP. Small manual moves to respect the boundary and road buffer then cost 0.5%.</li>
+          <li><strong>Wake steering</strong> — +1.0% AEP on the final layout, to 150.5 GWh, with a PI of 1.270 and an IRR of 7.7%.</li>
+          <li><strong>Farm efficiency 93.2%, capacity factor 29.8%</strong> — wakes are not the problem here; the wind is weaker.</li>
         </ul>
       </div>
 
-      <div class="case-section">
-        <h2>Outcomes</h2>
-        <ul>
-          <li><strong>Turbine choice justified on the data</strong> — the chosen rotor diameter and hub height maximised AEP per installed MW given the site's Weibull scale and turbulence class; swapping to a larger rotor was rejected on BOS (foundation and crane) grounds even though it improved wake-free AEP.</li>
-          <li><strong>Wake-aware layout</strong> — the staggered, prevailing-wind-aligned layout beat the simple grid by a meaningful AEP margin while only slightly increasing collection cabling, so it won on LCOE.</li>
-          <li><strong>Ranking by LCOE, not by wake-loss alone</strong> — the defining methodological choice. Two layouts with similar wake losses had materially different BOS costs, and that is what the ranking surfaced.</li>
-        </ul>
+      <div class="case-figures">
+        <figure>
+          <img src="../assets/images/wf2-layout.jpg" alt="Map of the Bavarian site boundary with 17 turbine positions" width="593" height="597" loading="lazy" decoding="async" />
+          <figcaption>Site 2, final 17-turbine layout (yellow) inside the site boundary. Blue: water-protection zone. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/wf2-convergence.jpg" alt="AEP rising and LCOE falling over about 760 optimiser iterations" width="616" height="288" loading="lazy" decoding="async" />
+          <figcaption>Site 2, 17 turbines: AEP rises and LCOE falls as the optimiser runs, then both level off.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/wf2-yaw.jpg" alt="Wake maps of the Bavarian layout with aligned and yawed turbines" width="1110" height="500" loading="lazy" decoding="async" />
+          <figcaption>Site 2 wakes in north wind: turbines aligned (left) and with optimised yaw (right).</figcaption>
+        </figure>
+      </div>
 
+      <div class="case-section">
+        <h2>Comparison</h2>
+        <div class="data-table-wrap" role="region" aria-label="Comparison of the two sites" tabindex="0">
+          <table class="data-table">
+            <thead><tr><th scope="col">Final design</th><th scope="col">Denmark</th><th scope="col">Bavaria</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Turbines</th><td>18</td><td>17</td></tr>
+              <tr><th scope="row">AEP</th><td>277.0 GWh</td><td>150.5 GWh</td></tr>
+              <tr><th scope="row">Capacity factor</th><td>52.1%</td><td>29.8%*</td></tr>
+              <tr><th scope="row">LCOE</th><td>$0.0483/kWh</td><td>$0.0522/kWh*</td></tr>
+              <tr><th scope="row">PI</th><td>1.478</td><td>1.270</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>* Capacity factor and LCOE for Bavaria are from the optimised layout before wake steering.</p>
         <div class="callout">
-          <p>Headline takeaway: the "best" layout from a pure wake-loss perspective was <em>not</em> the best on LCOE.
-          Cable length and crane logistics flipped the ranking. This is the lesson LandBOSSE is designed to teach —
-          BOS is where good wake engineering either earns its keep or doesn't.</p>
+          <p>Site choice mattered far more than fine-tuning. Both farms are profitable on paper, but Denmark is about 7% cheaper per kWh. Wake steering added 1% or less at either site.</p>
         </div>
       </div>
 
       <div class="case-section">
-        <h2>Validation</h2>
-        <p>
-          FLORIS predictions were cross-checked against the simpler Jensen model as a floor — the Gaussian wake model
-          gave slightly higher partial-wake recovery than Jensen, consistent with the published literature. Resource
-          AEP numbers were sanity-checked against a capacity-factor hand-calc from the site Weibull parameters and
-          the turbine power curve; the two approaches agreed to within the expected wake-loss gap. LandBOSSE outputs
-          were compared against published onshore farm BOS ratios (EUR/MW installed) and fell in the expected band.
-        </p>
+        <h2>Limits</h2>
+        <ul>
+          <li>The Bavarian wind data came from Open-Meteo because the New European Wind Atlas (NEWA) was offline. At a check point in Munich, NEWA gave a mean speed 28% higher. The Bavarian yield may therefore be too low, and the gap between the sites is uncertain.</li>
+          <li>All results are model estimates. There was no measured production to check them against.</li>
+          <li>FLORIS uses simplified wake models. Gains below 1% are within the range where model choice could change the answer.</li>
+        </ul>
       </div>
 
       <div class="case-section">
         <h2>Lessons learned</h2>
         <ul>
-          <li>Wake modelling is the headline physics, but BOS is where layout decisions are won or lost. Decoupling the two leads to wrong answers.</li>
-          <li>Engineering wake models (FLORIS-class) are the right tool for layout sweeps — the per-evaluation cost is low enough to run thousands of candidates, which CFD cannot do.</li>
-          <li>Turbine selection should be part of the same optimisation, not a precursor to it. A slightly smaller rotor with cheaper foundations sometimes wins.</li>
+          <li>Land constraints decide most of the design before any optimiser starts.</li>
+          <li>Optimise for the quantity that drives the decision. The most efficient farm was not the most profitable one.</li>
+          <li>An optimiser helps most where the first layout still has freedom: 3.3% in Bavaria against 0.6% in Denmark.</li>
         </ul>
       </div>
 
       <div class="case-section">
         <h2>Artifacts</h2>
         <ul>
-          <li>Design of Wind Farms course report — methodology, results, and layout comparisons.</li>
-          <li>FLORIS + LandBOSSE driver scripts (sanitised, available on request).</li>
+          <li>Course report and final presentation, "Design of Wind Farms", TUM Chair of Wind Energy, June – July 2025.</li>
         </ul>
       </div>
 

@@ -81,6 +81,11 @@
         <div><dt>Stack</dt><dd>ANSYS Fluent, SolidWorks, Excel, Python</dd></div>
       </dl>
 
+      <figure>
+        <img src="../assets/images/hx-streamlines.jpg" alt="Streamlines winding around 6, 8 and 10 baffles in a published heat-exchanger simulation" width="965" height="1230" loading="eager" fetchpriority="high" decoding="async" />
+        <figcaption>Published example, not project data: the project files are not public. Shell-side flow with (a) 6, (b) 8 and (c) 10 baffles. Source: Mohanty and Arora 2020, Fig. 5, <a href="https://journal.ump.edu.my/index.php/ijame/article/view/3242" target="_blank" rel="noopener"><em>Int. J. of Automotive and Mechanical Engineering 17(2)</em></a>, CC BY.</figcaption>
+      </figure>
+
       <div class="case-section">
         <h2>Problem</h2>
         <p>
@@ -122,8 +127,8 @@
             <div class="result-label">Heat-transfer improvement over baseline</div>
           </div>
           <div class="result">
-            <div class="result-value">±5%</div>
-            <div class="result-label">CFD-vs-Kern agreement on baseline U</div>
+            <div class="result-value">≈ 5%</div>
+            <div class="result-label">Difference between CFD and Kern on baseline U</div>
           </div>
           <div class="result">
             <div class="result-value">3</div>
@@ -145,9 +150,9 @@
       <div class="case-section">
         <h2>Validation</h2>
         <p>
-          Kern-method hand calculations on the baseline geometry agreed with CFD-predicted U to within roughly ±5%,
-          which was the expected error given Kern's empirical origins. Tube-side Nu from Dittus-Boelter matched CFD
-          tube-side heat-transfer coefficients to within ~3% across the Reynolds range. Where Kern and CFD diverged
+          On the baseline geometry, Kern-method hand calculations and CFD agreed to within about 5% on U, which is close
+          for an empirical method. Tube-side heat-transfer coefficients were within about 3% of Dittus-Boelter. These are
+          results from my 2018 traineeship, given as rounded values; the report and data are not public. Where Kern and CFD diverged
           at the tightest baffle spacings — CFD predicted a larger effective shell-side coefficient than Kern — the
           divergence was traced to flow acceleration through the baffle window, which Kern's correlation does not
           capture cleanly. That divergence was noted as a known limitation of the analytical method rather than a CFD

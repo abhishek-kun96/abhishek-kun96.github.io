@@ -11,14 +11,14 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Pipe-Flow Boundary Layers &amp; Mesh Pressure-Drop — Abhishek Kuntal</title>
+  <title>Pipe-Flow Velocity Profiles &amp; Screen Pressure Loss — Abhishek Kuntal</title>
   <link rel="canonical" href="https://abhishek-kun96.github.io/projects/hot-wire-anemometry.html" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Pipe-Flow Boundary Layers &amp; Mesh Pressure-Drop — Abhishek Kuntal" />
+  <meta property="og:title" content="Pipe-Flow Velocity Profiles &amp; Screen Pressure Loss — Abhishek Kuntal" />
   <meta property="og:url" content="https://abhishek-kun96.github.io/projects/hot-wire-anemometry.html" />
-  <meta property="og:image" content="https://abhishek-kun96.github.io/assets/images/velocity-profile-validation.jpg" />
+  <meta property="og:image" content="https://abhishek-kun96.github.io/assets/images/hw-validation.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="description" content="Hot-wire anemometry study of entrance-length boundary-layer development in pipe flow and pressure drop across wire meshes of varying density — TUM practical course." />
+  <meta name="description" content="Hot-wire measurements of pipe flow from Re 400 to 32,000 against Hagen–Poiseuille, power-law and Blasius, plus pressure loss of wire screens. TUM practical course, 2025." />
   <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
   <link rel="stylesheet" href="../assets/css/style.css" />
@@ -27,8 +27,8 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Pipe-Flow Boundary Layers & Mesh Pressure-Drop — Abhishek Kuntal",
-    "description": "Hot-wire anemometry study of entrance-length boundary-layer development in pipe flow and pressure drop across wire meshes of varying density — TUM practical course.",
+    "headline": "Pipe-Flow Velocity Profiles & Screen Pressure Loss — Abhishek Kuntal",
+    "description": "Hot-wire measurements of pipe flow from Re 400 to 32,000 against Hagen–Poiseuille, power-law and Blasius, plus pressure loss of wire screens. TUM practical course, 2025.",
     "author": {
       "@type": "Person",
       "name": "Abhishek Kuntal",
@@ -67,127 +67,124 @@
   <main id="main">
     <header class="page-header">
       <div class="container reading">
-        <p class="eyebrow">Case study · Experimental fluid dynamics · TUM</p>
-        <h1>Pipe-flow boundary layers &amp; mesh pressure-drop</h1>
-        <p>Hot-wire CTA profiling of entrance-length boundary-layer development in a pipe, and pressure-drop characterisation across wire meshes of varying density — measured, modelled, and cross-validated.</p>
+        <p class="eyebrow">Case study · Experimental fluid dynamics · TUM · 2025</p>
+        <h1>Pipe-flow velocity profiles &amp; screen pressure loss</h1>
+        <p>Hot-wire measurements of laminar, transitional and turbulent pipe flow (Re ≈ 400 to 32,000), compared with theory, plus wall friction and the pressure loss of an annular ring and three wire screens.</p>
       </div>
     </header>
 
     <section class="container case reading">
       <dl class="case-meta">
-        <div><dt>Context</dt><dd>Academic — TUM Practical Course, Experimental Fluid Dynamics</dd></div>
-        <div><dt>Role</dt><dd>Experimentalist</dd></div>
-        <div><dt>Stack</dt><dd>Constant-Temperature Anemometry (CTA), traverse rig, Python</dd></div>
+        <div><dt>Context</dt><dd>Academic — TUM practical course, Experimental Fluid Mechanics</dd></div>
+        <div><dt>Role</dt><dd>One of a three-person team</dd></div>
+        <div><dt>Duration</dt><dd>Oct – Nov 2025</dd></div>
+        <div><dt>Stack</dt><dd>Constant-temperature anemometry (CTA), LabVIEW, cRIO, MATLAB</dd></div>
       </dl>
 
       <div class="case-section">
         <h2>Problem</h2>
-        <p>
-          Two distinct but related questions driven from first principles. First, how does a pipe-flow boundary layer
-          develop along the entrance region, and at what streamwise station does the velocity profile stop evolving
-          — i.e., become fully developed? Second, how much pressure is lost across wire-mesh screens of different
-          spacing densities, and how does that loss depend on approach velocity and mesh open-area ratio? Both are
-          classical problems with well-known correlations, which made them ideal for learning how to design, run,
-          and defend an experiment against theory rather than trusting either blindly.
-        </p>
+        <p>Pipe flow has textbook answers, which makes it a good test of a measurement chain. We asked three questions. Does the measured velocity profile follow theory in the laminar and turbulent regimes? Does wall friction follow the Blasius correlation? And how much pressure is lost across an annular ring and across coarse, medium and fine wire screens?</p>
       </div>
 
       <div class="case-section">
         <h2>Approach</h2>
         <ul>
-          <li><strong>Pipe-flow rig</strong> — instrumented pipe with an inlet contraction and a traversable hot-wire probe; Reynolds numbers covering the laminar-to-turbulent transition range.</li>
-          <li><strong>CTA calibration</strong> — calibrated the hot-wire against a Pitot reference using a King's Law fit (E² = A + B·U<sup>n</sup>) before every measurement campaign, to keep drift out of the profile data.</li>
-          <li><strong>Radial traverses</strong> — took radial velocity profiles at multiple streamwise stations from x/D ≈ 5 to x/D ≈ 60, resolving the wall region with fine near-wall steps.</li>
-          <li><strong>Entrance-length diagnostics</strong> — tracked the centreline-velocity evolution and the profile shape (laminar → parabolic, turbulent → power-law) against x/D to pin the development length.</li>
-          <li><strong>Mesh pressure-drop sweep</strong> — characterised three mesh densities at a range of approach velocities, recording ΔP with a differential manometer and comparing against Idelchik/Wieghardt correlations for screen loss.</li>
+          <li><strong>Rig</strong> — 38 mm pipe with a single hot-wire station 148.7 diameters downstream of the inlet, a motorised traverse, wall pressure taps and an exchangeable insert upstream of the probe.</li>
+          <li><strong>Is the flow fully developed?</strong> — correlations give an entrance length of at most about 25 diameters for our cases, so the probe sits well inside the developed region. We calculated this length; we did not measure how the profile develops along the pipe.</li>
+          <li><strong>Calibration</strong> — King's law, V² = A + B·u<sup>n</sup>, fitted to three wind-tunnel calibrations. We used the third: 17 points up to 81 m/s, 1.35% fit error and a physical, positive intercept at zero velocity.</li>
+          <li><strong>Traverses</strong> — 2 mm steps across the pipe, sampled at 100 Hz, with 20 s to settle and 20 s of recording at each point.</li>
+          <li><strong>Test matrix</strong> — 22 cases: velocity profiles from 2% to 70% fan power without an insert, profiles at 2%, 30% and 70% with each insert, and pressure sweeps from 70% down to 2%.</li>
         </ul>
       </div>
 
       <div class="case-figures">
         <figure>
-          <img src="../assets/images/hotwire-results-overview.jpg" alt="Overview of pipe flow boundary layer results — velocity profiles, Reynolds numbers, and mesh comparisons" width="1714" height="874" loading="lazy" decoding="async" />
-          <figcaption>Results overview — boundary layer velocity profiles at different streamwise stations (x/D), mean Reynolds numbers, and normalized profiles for coarse/medium/fine mesh cases.</figcaption>
+          <img src="../assets/images/hw-rig.jpg" alt="Pipe-flow test bench with numbered parts: insert, hot wire, traverse, anemometer, data acquisition and laptop" width="1400" height="842" loading="eager" fetchpriority="high" decoding="async" />
+          <figcaption>Test bench: 1 insert, 2 hot wire, 3 motorised traverse, 4 CTA, 5 cRIO data acquisition, 6 PC.</figcaption>
         </figure>
         <figure>
-          <img src="../assets/images/pipe-flow-testbench.jpg" alt="Pipe flow test bench — contraction, CTA traverse, cRIO acquisition, and flow conditioning inserts" width="1800" height="966" loading="lazy" decoding="async" />
-          <figcaption>Experimental setup — pipe flow testbench with inlet contraction, CTA hot-wire traverse, cRIO data acquisition, and interchangeable mesh inserts (coarse/medium/fine).</figcaption>
+          <img src="../assets/images/hw-sieves.jpg" alt="Four brass inserts: an open annular ring and coarse, medium and fine wire screens" width="580" height="603" loading="lazy" decoding="async" />
+          <figcaption>Inserts: 1 annular ring, then 2 coarse (1.35 mm), 3 medium (0.75 mm) and 4 fine (0.35 mm) screens.</figcaption>
         </figure>
         <figure>
-          <img src="../assets/images/entrance-region-schematic.jpg" alt="Schematic of hydrodynamic entrance region — uniform inlet flow developing into fully developed parabolic profile" width="1305" height="685" loading="lazy" decoding="async" />
-          <figcaption>Entrance region schematic — uniform inlet velocity profile evolves through boundary layer growth into fully developed parabolic laminar flow.</figcaption>
+          <img src="../assets/images/hw-kings-law.jpg" alt="Voltage squared against velocity with the King's law fit through 17 calibration points" width="1430" height="753" loading="lazy" decoding="async" />
+          <figcaption>King's law calibration used for all results: A = 8.871, B = 3.856, n = 0.448. The green band is the velocity range in the pipe.</figcaption>
         </figure>
         <figure>
-          <img src="../assets/images/entrance-length-theory.jpg" alt="Dimensionless entrance length vs Reynolds number — laminar and turbulent regimes with empirical correlations" width="1800" height="977" loading="lazy" decoding="async" />
-          <figcaption>Entrance length theory — dimensionless entrance length (Le/D) vs Reynolds number. Laminar: Le/D ≈ 0.0575·Re. Turbulent: Le/D ≈ 4.4·Re^(1/6). Hot-wire probe placed at x/D = 148.7 to ensure fully developed flow.</figcaption>
+          <img src="../assets/images/hw-profiles.jpg" alt="Velocity profiles at five fan powers, mean Reynolds number per case, and the profiles normalised by peak velocity" width="1700" height="952" loading="lazy" decoding="async" />
+          <figcaption>Profiles without an insert at Re = 404, 2,506, 4,546, 20,416 and 32,091: absolute (left) and normalised by peak velocity (right).</figcaption>
         </figure>
-        <figure>
-          <img src="../assets/images/kings-law-calibration.jpg" alt="King's Law calibration for hot-wire anemometer — voltage squared vs velocity with pipe velocity range highlighted" width="1800" height="813" loading="lazy" decoding="async" />
-          <figcaption>King's Law calibration — V² = A + B·uⁿ fit (A=8.871, B=3.856, n=0.448). Green shaded region marks pipe velocity range (0.015–12.67 m/s).</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/images/velocity-profile-validation.jpg" alt="Velocity profile validation — experimental vs analytical laminar (Hagen-Poiseuille) and turbulent (power law) profiles" width="1800" height="984" loading="lazy" decoding="async" />
-          <figcaption>Velocity profile validation — experimental data vs analytical models. Laminar: Hagen-Poiseuille parabolic profile. Turbulent: power law with n=0.1, 0.2, 0.33. Deviations near top wall caused by measurement port disturbance.</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/images/skin-friction-coefficient.jpg" alt="Skin friction coefficient vs Reynolds number — experimental data vs Blasius correlation" width="1800" height="952" loading="lazy" decoding="async" />
-          <figcaption>Skin friction coefficient — experimental λ vs Blasius correlation (λ = 0.3164/Re^0.25). Deviations at high Re indicate roughness effects or transition regime.</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/images/pressure-loss-coefficient.jpg" alt="Pressure loss coefficient across mesh installations — loss coefficient vs Reynolds number for different mesh densities" width="1800" height="950" loading="lazy" decoding="async" />
-          <figcaption>Pressure loss coefficient — ζ vs Reynolds number for no screen (NS), an annular ring (AR), and coarse (CS), medium (MS) and fine (FS) screens. Higher mesh density produces greater pressure loss. Loss coefficient becomes Re-independent above Re ≈ 15,000.</figcaption>
-        </figure>
-      </div>
-
-      <div class="case-section">
-        <h2>Tools &amp; setup</h2>
-        <ul>
-          <li><strong>CTA hot-wire</strong> — single-wire probe on a motorised traverse, King's-Law calibrated per campaign.</li>
-          <li><strong>Differential manometer</strong> — static-pressure taps upstream and downstream of each mesh screen.</li>
-          <li><strong>Python</strong> — profile fitting (Power-Law turbulent + Blasius-flat-plate comparisons), friction-factor extraction from pressure-drop vs velocity slopes, uncertainty propagation from calibration residuals.</li>
-        </ul>
       </div>
 
       <div class="case-section">
         <h2>Results</h2>
+        <div class="results-grid">
+          <div class="result">
+            <div class="result-value">404 – 32,091</div>
+            <div class="result-label">Reynolds number range of the profiles</div>
+          </div>
+          <div class="result">
+            <div class="result-value">+23 to +44%</div>
+            <div class="result-label">Friction factor above Blasius for Re ≥ 12,000</div>
+          </div>
+          <div class="result">
+            <div class="result-value">2.2 – 2.5</div>
+            <div class="result-label">Loss coefficient ζ of the fine screen, Re &gt; 13,000</div>
+          </div>
+          <div class="result">
+            <div class="result-value">1.1 – 1.9</div>
+            <div class="result-label">ζ of the ring, coarse and medium screens, same range</div>
+          </div>
+        </div>
         <ul>
-          <li><strong>Entrance length</strong> — fully-developed turbulent flow reached within the range predicted by the classical L<sub>e</sub>/D ≈ 4.4·Re<sup>1/6</sup> correlation. Laminar-regime points matched the Langhaar L<sub>e</sub>/D ≈ 0.06·Re estimate within experimental scatter.</li>
-          <li><strong>Fully-developed profile</strong> — the 1/n power-law fit to turbulent profiles gave n values increasing from ~6 at low Re to ~7–8 at higher Re, consistent with textbook behaviour.</li>
-          <li><strong>Friction factor</strong> — measured λ agreed with the Blasius correlation (λ = 0.316·Re<sup>−1/4</sup>) within a few percent in the turbulent range after subtracting mesh loss.</li>
-          <li><strong>Mesh loss</strong> — ΔP scaled quadratically with approach velocity for each mesh density, with loss coefficient K increasing monotonically as open-area ratio decreased — in line with Idelchik's screen-loss formulation.</li>
+          <li><strong>Laminar profile</strong> — at Re ≈ 400 the lower half of the pipe follows the Hagen–Poiseuille parabola. The upper half does not: velocities fall well below it near the wall with the measurement port.</li>
+          <li><strong>Turbulent profile</strong> — at 70% fan power the profile is flat with steep wall gradients. The power law (1 − r/R)<sup>n</sup> fits the undisturbed lower half with n ≈ 0.1 and the port side with n ≈ 0.3.</li>
+          <li><strong>Friction</strong> — the friction factor falls with Reynolds number as Blasius predicts, but sits consistently above it. Likely causes are the sensor ports, wall roughness and joints in the installation.</li>
+          <li><strong>Screens</strong> — above Re ≈ 13,000 the loss coefficient is nearly constant. The fine screen clearly costs the most. The ring, coarse and medium screens lie too close together to rank.</li>
+          <li><strong>Fine-screen profile</strong> — with the fine screen at higher fan power, the profile dips near the centreline. We did not resolve the cause.</li>
         </ul>
-
         <div class="callout">
-          <p>The most instructive moment was the <em>drift check</em>: re-calibrating the hot-wire at mid-campaign
-          showed a small but real upward drift in the King's-Law fit, which, if ignored, would have inflated measured
-          velocities by a couple of percent. The calibration discipline was the lesson, not the velocity number.</p>
+          <p>The most useful result was a disagreement. One half of the pipe matched theory and the other did not, in both regimes, which pointed to the probe port rather than to the flow.</p>
         </div>
       </div>
 
+      <div class="case-figures">
+        <figure>
+          <img src="../assets/images/hw-validation.jpg" alt="Measured laminar and turbulent profiles against the Hagen–Poiseuille and power-law curves" width="1300" height="997" loading="lazy" decoding="async" />
+          <figcaption>Measured profiles against theory at 2% and 70% fan power. Red boxes mark the walls and the centreline, where deviations are discussed.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/hw-friction.jpg" alt="Measured friction factor against Reynolds number, above the Blasius curve at every point" width="1300" height="975" loading="lazy" decoding="async" />
+          <figcaption>Friction factor λ: measured (blue) against Blasius, λ = 0.3164/Re<sup>0.25</sup> (dashed).</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/images/hw-loss.jpg" alt="Loss coefficient against Reynolds number for no screen, annular ring, coarse, medium and fine screens" width="1300" height="970" loading="lazy" decoding="async" />
+          <figcaption>Loss coefficient ζ for no insert (NS), annular ring (AR), and coarse (CS), medium (MS) and fine (FS) screens.</figcaption>
+        </figure>
+      </div>
+
       <div class="case-section">
-        <h2>Validation</h2>
-        <p>
-          The experiment was designed around validation: every measured quantity had a closed-form theoretical target
-          — Langhaar/White for entrance length, Blasius / Colebrook for friction factor, Idelchik for screen loss —
-          and the agreement (or disagreement) was the scientific product. Disagreements were traced, not absorbed:
-          near-wall velocity underestimation at the smallest step came from probe-wall interference and was called
-          out explicitly in the report.
-        </p>
+        <h2>Limits</h2>
+        <ul>
+          <li>The lowest pressure points, near Re ≈ 5,000, are not reliable. Even the empty pipe shows ζ ≈ 7 there, which means the pressure difference was too small to measure well.</li>
+          <li>We did not carry a full uncertainty budget through to the friction and loss coefficients.</li>
+          <li>One probe station cannot show how the boundary layer develops along the pipe.</li>
+        </ul>
       </div>
 
       <div class="case-section">
         <h2>Lessons learned</h2>
         <ul>
-          <li>Hot-wire work is a calibration exercise first and a measurement exercise second. The King's-Law drift check was not optional; it was the experiment.</li>
-          <li>Entrance length is surprisingly long even at modest Re. Test-section instrumentation placed too close to the inlet gives profiles that <em>look</em> fully developed but aren't.</li>
-          <li>Screen-loss correlations like Idelchik's are blunt instruments, but they're the right blunt instrument. Matching the measured K to within ~10% with a one-parameter correlation is a fair result.</li>
+          <li>Choose the calibration by its behaviour in the range you will measure, not only by its fit error.</li>
+          <li>Measure the whole diameter. A half-profile on the port side would have looked like a different flow.</li>
+          <li>Next time: a programmed traverse sequence with automatic export, and finer motor control at low fan power for the laminar cases.</li>
         </ul>
       </div>
 
       <div class="case-section">
         <h2>Artifacts</h2>
         <ul>
-          <li>TUM practical course report — "Experimental Fluid Dynamics: pipe-flow development and mesh pressure drop".</li>
-          <li>Python data-reduction notebook (calibration fits, profile plots, loss coefficient extraction).</li>
+          <li>Course presentation and report, "Experimental Fluid Mechanics: Pipe Flow", TUM Chair of Aerodynamics and Fluid Mechanics, November 2025.</li>
         </ul>
       </div>
 
