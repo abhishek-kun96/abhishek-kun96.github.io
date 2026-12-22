@@ -446,6 +446,7 @@ code, pre {
   margin-bottom: 1rem;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+.project-thumb--none { display: grid; place-items: center; padding: 1rem; font-size: 0.9rem; text-align: center; color: var(--text-muted); }
 .project-card:hover .project-thumb { transform: translateY(-3px); box-shadow: var(--shadow-md); }
 
 .project-tag {
