@@ -29,7 +29,7 @@ The site borrows its identity from the author's own FTLE flow renders: dark ink,
 - **Signature:** `--flow`, a 3 px stripe in the inferno colour map. It appears in exactly three places: under the home hero, under every page header, and on top of the "In short" box. Don't add more.
 - **Layout:** one reading column of 800 px (`.container.reading`) for case studies, About, Résumé and Contact; header, text, figures and tables share both edges. Home and Work use the wide 1140 px container for card grids.
 - **Shape:** one radius (`--radius`, 6 px) and 1 px `--border` lines; no drop shadows except the card-hover lift.
-- **Components:** `.case-meta` spec sheet, `.tldr` summary (verified numbers only), `.results-grid` metric cards, `.data-table`, `.case-figures` (two-up, stacks below about 650 px), `.callout`, `.ip-note`.
+- **Components:** `.case-meta` spec sheet, `.tldr` summary (verified numbers only), `.results-grid` metric cards, `.data-table`, `.case-figures` (two-up, stacks below about 650 px), `.figure-row` (same-height row, set `--r` to width/height on each figure), `.figure-mid` / `.figure-narrow`, `.callout`, `.ip-note`.
 - **Links:** links inside running text are always underlined.
 - **Motion:** only the card-hover lift, the reveal fade and the scroll progress bar; all are disabled under `prefers-reduced-motion`.
 - **Figures:** `main.js` wraps each figure image in a button that opens a native `<dialog>` (Esc, focus trap and focus return built in).

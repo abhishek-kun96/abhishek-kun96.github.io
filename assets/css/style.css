@@ -755,7 +755,7 @@ code, pre {
 /* --- Contact ------------------------------------------------------------ */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
   gap: 1rem;
   margin-bottom: 3rem;
 }
@@ -1203,6 +1203,7 @@ code, pre {
 .chart-tick, .chart-note { fill: var(--text-faint); font-size: 14px; }
 .chart-grid { stroke: var(--border); stroke-width: 1; }
 .chart-shade { fill: var(--accent-soft); }
+.chart-band { fill: var(--text-muted); opacity: 0.18; }
 .chart-line { fill: none; stroke: var(--accent); stroke-width: 2; }
 .chart-dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
 .chart-line--alt { stroke: var(--text-muted); stroke-dasharray: 6 4; }
@@ -1219,6 +1220,10 @@ code, pre {
 /* --- Reading pages: one column shared by header, text, figures and tables --- */
 .container.reading { max-width: calc(800px + 3rem); }
 .case figure.figure-narrow { max-width: 440px; margin-inline: auto; }
+.case figure.figure-mid { max-width: 600px; margin-inline: auto; }
+/* Pictures of different shapes in one row, all at the same height. --r is width / height */
+.case-figures.figure-row { display: flex; flex-wrap: wrap; }
+.figure-row figure { flex: calc(var(--r) * 10) 1 calc(var(--r) * 190px); }
 
 /* --- Touch screens and phones: at least 44px to tap ----------------------- */
 @media (pointer: coarse), (max-width: 540px) {

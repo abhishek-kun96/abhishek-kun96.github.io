@@ -93,12 +93,12 @@
         <p>Smoke tracers show where particles went. The finite-time Lyapunov exponent shows where the flow pulls neighbouring particles apart, so separation bubbles, shear layers and vortices appear as sharp curves instead of a diffuse cloud. The textbook method re-integrates every trajectory for every frame, which is why earlier tools offered a "calculate" button. This app instead advances the backward flow map with one semi-Lagrangian step per frame, so the field is live and its cost does not grow with the integration window.</p>
       </div>
 
-      <div class="case-figures">
-        <figure>
+      <div class="case-figures figure-row">
+        <figure style="--r: 2.23">
           <img src="../assets/images/lbm-aoa10.jpg" alt="FTLE field behind a NACA 0012 at 10 degrees: alternating vortex street" width="1400" height="629" loading="lazy" decoding="async" />
           <figcaption>10°: a regular alternating vortex street.</figcaption>
         </figure>
-        <figure>
+        <figure style="--r: 1.63">
           <img src="../assets/images/lbm-aoa0.jpg" alt="FTLE field behind a climbing kite: wake inclined downwards" width="1400" height="857" loading="lazy" decoding="async" />
           <figcaption>A climbing kite. The climb is applied as an inclined inflow, so the wake leaves at an angle and the effective angle of attack changes.</figcaption>
         </figure>

@@ -194,16 +194,15 @@
           fall within ±1σ instead of 68 %, and 73 % within ±2σ instead of 95 %. The GP is still useful because Bayesian
           optimisation needs a variance, but its accuracy alone says nothing, and its error bars overstate confidence.
         </p>
-        <div class="case-figures">
-          <figure>
-            <img src="../assets/images/calphad-v2-surrogate-parity.png" alt="GP surrogate parity on the independent test set for gamma prime at 1000 C and TCP at 900 C" width="1087" height="446" loading="lazy" decoding="async" />
-            <figcaption>GP parity on the independent test set (left: γ′ at 1000 °C; right: TCP at 900 °C; error bars ±2σ).</figcaption>
-          </figure>
-          <figure>
-            <img src="../assets/images/calphad-v2-composition-trends.png" alt="Composition trends across all 45 evaluated alloys showing gamma prime vs Al and TCP vs Cr+Mo+W" width="1080" height="439" loading="lazy" decoding="async" />
-            <figcaption>Trends over all evaluated alloys: γ′ against Al coloured by Cr (left); TCP fraction against Cr + Mo + W coloured by Ti (right). Mostly linear, which is why the GP has little to add.</figcaption>
-          </figure>
-        </div>
+        <figure>
+          <img src="../assets/images/calphad-v2-surrogate-parity.png" alt="GP surrogate parity on the independent test set for gamma prime at 1000 C and TCP at 900 C" width="1087" height="446" loading="lazy" decoding="async" />
+          <figcaption>GP parity on the independent test set (left: γ′ at 1000 °C; right: TCP at 900 °C; error bars ±2σ).</figcaption>
+        </figure>
+
+        <figure>
+          <img src="../assets/images/calphad-v2-composition-trends.png" alt="Composition trends across all 45 evaluated alloys showing gamma prime vs Al and TCP vs Cr+Mo+W" width="1080" height="439" loading="lazy" decoding="async" />
+          <figcaption>Trends over all evaluated alloys: γ′ against Al coloured by Cr (left); TCP fraction against Cr + Mo + W coloured by Ti (right). Mostly linear, which is why the GP has little to add.</figcaption>
+        </figure>
       </div>
 
       <div class="case-section">
@@ -213,9 +212,9 @@
           raise the best feasible γ′ at 1000 °C from 0.48 to 0.64. Almost all of that gain came by iteration 2, and 8 of
           the 12 proposals broke a constraint.
         </p>
-        <figure>
+        <figure class="figure-mid">
           <img src="../assets/images/calphad-v2-best-candidate.png" alt="Phase fractions versus temperature for the best feasible candidate alloy" width="689" height="440" loading="lazy" decoding="async" />
-          <figcaption>Phase fractions against temperature for the best feasible candidate (Ni–13.1Al–7.2Cr–1.2Co–0.1Mo–3.0W–2.0Ti, at.%; model γ′ solvus ≈ 1350 °C).</figcaption>
+          <figcaption>Fractions of γ (gamma), γ′ (gamma_prime) and the TCP phase (R_PHASE) against temperature for the best feasible candidate (Ni–13.1Al–7.2Cr–1.2Co–0.1Mo–3.0W–2.0Ti, at.%; model γ′ solvus ≈ 1350 °C).</figcaption>
         </figure>
         <p>
           All the best candidates are low in Co and high in Al. I do not present that as a design result: low Co is also

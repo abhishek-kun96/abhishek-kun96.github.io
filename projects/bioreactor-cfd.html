@@ -94,7 +94,7 @@
           preload="metadata">
           Your browser does not support embedded video. <a href="../assets/videos/bioreactor-pulse.mp4">Download the clip</a>.
         </video>
-        <figcaption>Pulse animation — fluid particles traced from the impeller, colored by velocity magnitude. </figcaption>
+        <figcaption>Pulse animation — fluid particles traced from the impeller, coloured by velocity magnitude. </figcaption>
       </figure>
 
       <figure class="video-solo">
@@ -119,9 +119,8 @@
           Most of my professional CFD has been on gas-turbine aerodynamics. Bioprocess CFD sits in an adjacent
           methodological neighbourhood — multiphase flow, mass transfer, and a physics-informed optimisation
           objective — but the <em>engineering question</em> is very different: you are not optimising thrust or
-          efficiency, you are keeping cells alive while feeding them enough oxygen. I built this as a passion
-          project partly to demonstrate versatility and partly because the problem is genuinely interesting:
-          the same impeller that delivers oxygen also shears cells apart, and the design is always a trade.
+          efficiency, you are keeping cells alive while feeding them enough oxygen. I built it to prepare for a bioprocess-CFD interview, and because the trade-off is interesting:
+the same impeller that delivers oxygen also shears cells apart, and the design is always a trade.
         </p>
       </div>
 
@@ -148,14 +147,14 @@
         </ul>
       </div>
 
-      <div class="case-figures">
-        <figure>
+      <div class="case-figures figure-row">
+        <figure style="--r: 1.04">
           <img src="../assets/images/bio-rs-kla.jpg" alt="Response surface of volume-averaged mass-transfer coefficient over impeller speed and viscosity" width="775" height="743" loading="lazy" decoding="async" />
-          <figcaption>Volume-averaged k<sub>L</sub> (×10<sup>-4</sup> m/s) over impeller speed and viscosity: it rises with speed and peaks at low-to-mid viscosity.</figcaption>
+          <figcaption>Volume-averaged k<sub>L</sub> (×10<sup>-4</sup> m/s) over impeller speed (horizontal, rad/s) and viscosity: it rises with speed and peaks at low-to-mid viscosity.</figcaption>
         </figure>
-        <figure>
+        <figure style="--r: 1.15">
           <img src="../assets/images/bio-rs-shear.jpg" alt="Response surface of mean shear over impeller speed and viscosity" width="959" height="832" loading="lazy" decoding="async" />
-          <figcaption>Mean shear over the same plane: the cost of the higher k<sub>L</sub>, strongest at high speed and low viscosity.</figcaption>
+          <figcaption>Mean shear over the same plane (same axes): the cost of the higher k<sub>L</sub>, strongest at high speed and low viscosity.</figcaption>
         </figure>
       </div>
 
@@ -172,8 +171,8 @@
           <div class="result"><div class="result-value">4–5 s</div><div class="result-label">Mixing time from the tracer pulse</div></div>
         </div>
         <figure>
-          <img src="../assets/images/bio-sensitivity.jpg" alt="Sensitivity of each response to the four inputs" width="1862" height="386" loading="lazy" decoding="async" />
-          <figcaption>Sensitivities. Speed drives mean shear; bubble diameter dominates bubble uniformity; k<sub>L</sub> falls with viscosity and bubble size and rises with gas flow.</figcaption>
+          <img src="../assets/images/bio-sensitivity.jpg" alt="Sensitivity of each response to the four inputs" width="1343" height="386" loading="lazy" decoding="async" />
+          <figcaption>Local sensitivities at one design point, for speed (red), viscosity (yellow), bubble diameter (green) and gas flow (blue). Speed drives mean shear; bubble diameter dominates bubble uniformity; k<sub>L</sub> falls with viscosity and bubble size and rises with gas flow.</figcaption>
         </figure>
       </div>
 

@@ -114,7 +114,7 @@
       <div class="case-section">
         <h2>What is in it</h2>
         <ul>
-          <li><strong>Topology chosen by geometry.</strong> Blunt bodies get a structured O-grid boundary layer and transition ring. A sharp trailing edge switches to a C-grid whose layers run into the wake, which cut the wake-corridor cell Péclet number from 73.8 to 10.6 in the first study. Multi-element aerofoils and multi-body CAD sections cap each ring at 0.35× the local gap.</li>
+          <li><strong>Topology chosen by geometry.</strong> Blunt bodies get a structured O-grid boundary layer and transition ring. A sharp trailing edge switches to a C-grid whose layers run into the wake, which cut the wake-corridor cell Péclet number about sevenfold (figure below). Multi-element aerofoils and multi-body CAD sections cap each ring at 0.35× the local gap.</li>
           <li><strong>3D.</strong> Prism boundary layers extruded along smoothed normals with fold repair and layer dropping in narrow gaps, filled with gmsh tetrahedra.</li>
           <li><strong>Adaptation.</strong> Solution-Hessian and flux-weighted metrics drive MMG2D/MMG3D, and cells that fail Fluent's orthogonal-quality floor are repaired locally.</li>
           <li><strong>Exports and daily use.</strong> Fluent <code>.msh</code>, SU2, CGNS, VTU and curved P2 meshes; a command-line tool, a web app and batch mode on one code path; cell-count estimates before meshing (0.82–1.20× actual); solver set-up files; 159 automated tests.</li>
@@ -154,16 +154,15 @@
           <img src="../assets/images/mesher-dfg-convergence.png" alt="DFG 2D-1 drag convergence against cell count for uncapped transition, aspect-capped transition, and independent gmsh family against Nabh reference" width="1584" height="537" loading="lazy" decoding="async" />
           <figcaption>DFG 2D-1 drag against cell count. The uncapped transition block drifts +0.16 % past the reference; capping its aspect ratio restores monotonic second-order convergence. The independent gmsh family is what exposed the defect.</figcaption>
         </figure>
-        <div class="case-figures">
-          <figure>
-            <img src="../assets/images/mesher-mesh-compare.webp" alt="DFG 2D-1 mesh family L0 to L3 showing structured cylinder boundary layer, channel-wall layers, aspect-capped transition ring, and far field" width="1537" height="701" loading="lazy" decoding="async" />
-            <figcaption>DFG 2D-1 mesh family (10,018 to 109,685 cells, ratio 1.5): boundary-layer and channel-wall quads (orange), aspect-capped transition block (purple), far field (blue).</figcaption>
-          </figure>
-          <figure>
-            <img src="../assets/images/mesher-adaptation.webp" alt="Ring and far-field metric-adapted meshes on DFG 2D-1 across steps 0, 3, and 6" width="1600" height="934" loading="lazy" decoding="async" />
-            <figcaption>Solver-in-the-loop adaptation on DFG 2D-1 (steps 0 → 3 → 6; 10,018 → 84,196 cells): the surface, ring layers and far field refine together.</figcaption>
-          </figure>
-        </div>
+        <figure>
+          <img src="../assets/images/mesher-mesh-compare.webp" alt="DFG 2D-1 mesh family L0 to L3 showing structured cylinder boundary layer, channel-wall layers, aspect-capped transition ring, and far field" width="1537" height="701" loading="lazy" decoding="async" />
+          <figcaption>DFG 2D-1 mesh family (10,018 to 109,685 cells, ratio 1.5): boundary-layer and channel-wall quads (orange), aspect-capped transition block (purple), far field (blue).</figcaption>
+        </figure>
+
+        <figure>
+          <img src="../assets/images/mesher-adaptation.webp" alt="Ring and far-field metric-adapted meshes on DFG 2D-1 across steps 0, 3, and 6" width="1600" height="934" loading="lazy" decoding="async" />
+          <figcaption>Solver-in-the-loop adaptation on DFG 2D-1 (steps 0 → 3 → 6; 10,018 → 84,196 cells): the surface, ring layers and far field refine together.</figcaption>
+        </figure>
       </div>
 
       <div class="case-section">
@@ -280,7 +279,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 Abhishek Kuntal, Munich. Last updated November 2026.</p>
+      <p>© 2026 Abhishek Kuntal, Munich. Last updated December 2026.</p>
       <p class="footer-links">
         <a href="mailto:kuntal.abhishek@gmail.com">kuntal.abhishek@gmail.com</a>
         <a href="https://www.linkedin.com/in/abhishek-kuntal996/" target="_blank" rel="noopener">LinkedIn</a>

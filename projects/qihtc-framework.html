@@ -136,6 +136,11 @@
           <li><strong>3D Taylor–Green vortex, Re 1600</strong> up to 64³ elements (about 1 million unknowns) with an FFT-based implicit step. The scheme adds almost no numerical dissipation (total and viscous dissipation agree within 0.2 % at the peak), so without a subgrid model it overshoots the DNS peak by 17 %. RBVMS brings that to 6 % and WALE to 2 %, but WALE also dissipates about 1.6× too much during the earlier laminar phase, so its better peak is partly for the wrong reason.</li>
         </ul>
         <figure>
+          <img src="../assets/images/qihtc-bfs.webp" alt="Streamwise velocity and vorticity behind a backward-facing step at Reynolds number 800" width="1214" height="448" loading="lazy" decoding="async" />
+          <figcaption>Backward-facing step at Re 800 (flow left to right): streamwise velocity with its zero contour (top) and vorticity (bottom). Black triangles: my separation and reattachment points. Open circles: Gartling (1990).</figcaption>
+        </figure>
+
+        <figure>
           <img src="../assets/images/qihtc-cylinder_ogrid.webp" alt="Vorticity around a cylinder at Re 100 on a body-fitted O-grid" width="1066" height="511" loading="lazy" decoding="async" />
           <figcaption>Cylinder at Re 100 on a 128 × 83 body-fitted O-grid (p = 2): vorticity at t = 200. St = 0.1653, mean C<sub>D</sub> = 1.324, lift amplitude 0.317.</figcaption>
         </figure>
@@ -153,6 +158,10 @@
           residual-based (RBVMS) error indicator, it reaches 9 % vorticity error with 32 % of the unknowns of the uniform
           fine mesh, where the uniform coarse mesh has 75 % error.
         </p>
+        <figure class="figure-mid">
+          <img src="../assets/images/qihtc-thb.webp" alt="Vorticity error against mean number of unknowns for adaptive refinement" width="672" height="432" loading="lazy" decoding="async" />
+          <figcaption>Dipole–wall collision: vorticity error against mean unknowns, relative to the uniform fine mesh. Refining with the RBVMS indicator (blue) reaches 9 %; the uniform coarse mesh (cross) has 75 %. θ sets how many elements are refined.</figcaption>
+        </figure>
         <p>
           I also trained a graph-network refinement policy with reinforcement learning against that baseline. Across three
           training seeds it did not beat classical Dörfler marking consistently, so it is not used and the paper says so.
@@ -264,7 +273,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 Abhishek Kuntal, Munich. Last updated November 2026.</p>
+      <p>© 2026 Abhishek Kuntal, Munich. Last updated December 2026.</p>
       <p class="footer-links">
         <a href="mailto:kuntal.abhishek@gmail.com">kuntal.abhishek@gmail.com</a>
         <a href="https://www.linkedin.com/in/abhishek-kuntal996/" target="_blank" rel="noopener">LinkedIn</a>
