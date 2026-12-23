@@ -56,10 +56,10 @@
     <section class="container" aria-label="Project list">
       <div class="work-controls">
         <div class="filter-bar" role="toolbar" aria-label="Filter projects" data-filter-bar>
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (15)</button>
-          <button type="button" class="filter-btn" data-filter="cfd" aria-pressed="false">CFD and simulation (11)</button>
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (16)</button>
+          <button type="button" class="filter-btn" data-filter="cfd" aria-pressed="false">CFD and simulation (12)</button>
           <button type="button" class="filter-btn" data-filter="materials" aria-pressed="false">Experiment and materials (4)</button>
-          <button type="button" class="filter-btn" data-filter="automation" aria-pressed="false">Automation and tools (6)</button>
+          <button type="button" class="filter-btn" data-filter="automation" aria-pressed="false">Automation and tools (7)</button>
         </div>
         <input type="search" class="search-input" placeholder="Search by title, tool or employer" aria-label="Search projects" data-search />
       </div>
@@ -67,6 +67,13 @@
 
       <div class="project-grid">
         <!-- cards:start -->
+        <a class="project-card" href="projects/tidal-kite-thesis.html" data-category="cfd automation">
+          <img class="project-thumb" src="assets/images/thumbs/thesis.jpg" alt="" width="800" height="500" loading="lazy" decoding="async" />
+          <p class="project-tag">TUM · M.Sc. thesis · 2026</p>
+          <h2 class="project-title">Tidal-energy kite: CFD loads and a fast load model</h2>
+          <p class="project-summary">Transition SST simulations of a complete underwater kite, condensed into a 0.1 ms load model. Blind test: within 1.6% in attached flow, 19% off where the stall behaviour changes.</p>
+          <div class="project-tools"><span class="tool">ANSYS Fluent</span><span class="tool">HPC</span><span class="tool">Python</span></div>
+        </a>
         <a class="project-card" href="projects/auraflow-sph.html" data-category="cfd automation">
           <img class="project-thumb" src="assets/images/thumbs/auraflow-sph.jpg" alt="" width="800" height="500" loading="lazy" decoding="async" />
           <p class="project-tag">Own GPU solver · v1.2.3 · 2026</p>
